@@ -1,20 +1,16 @@
-# QR Code Generator — Exercise
+# QR Code Generator
+FastAPI dynamic QR code generator with editable short URLs, redirect tracking, and QR code image delivery.
 
-## How to Use
+Summary
+A FastAPI-based QR code generator that creates short, tokenized redirect URLs and serves QR codes as PNG. Each scan is tracked, and the destination URL can be updated after creation. Soft-deleted links return 410 Gone.
 
-1. Read `PROMPT.md`
-2. Answer the Design Questions (write your answers directly in `PROMPT.md`)
-3. Build the prototype:
-   - **Challenge Track:** Build from scratch using `PROMPT.md` as your spec
-   - **Guided Track:** Go to `scaffold/`, fill in the TODOs
-4. Verify with the curl tests at the bottom of `PROMPT.md`
-5. Bring your Design Questions answers to live session for discussion
-
-## Choose Your Track
-
-**Challenge Track** — You decide the architecture, file structure, and implementation. Any language/framework is OK (Python + FastAPI recommended). Read `PROMPT.md` to get started.
-
-**Guided Track** — File structure and boilerplate are provided. Fill in the core logic marked with `TODO`. Go to `scaffold/` and follow the instructions below.
+Key Features
+Dynamic QR codes backed by server-side redirect tokens
+SHA-256 + nonce + Base62 token generation
+302 temporary redirects for every scan
+Scan analytics and daily breakdown
+Editable target URL and expiration
+QR code PNG generation via /api/qr/{token}/image
 
 ## Guided Track Setup
 
@@ -33,13 +29,6 @@ uvicorn app.main:app --reload
 ```
 API docs available at http://localhost:8000/docs
 
-### Files to Fill In
-
-| File | TODO | Design Decision |
-|------|------|-----------------|
-| `app/token_gen.py` | `generate_token()` | How to generate unique, URL-safe short tokens |
-| `app/url_validator.py` | `validate_url()` | URL normalization and malicious URL blocking |
-| `app/routes.py` | `redirect()` | Cache → DB lookup → 410/404 fallback flow |
 
 ### Run and Verify
 
@@ -49,7 +38,7 @@ uvicorn app.main:app --reload
 
 Then run the verification tests from `PROMPT.md`.
 
-## Bonus Challenges
+## Challenges
 
 - Build a simple frontend (input URL → display QR code image)
 - Add rate limiting to the create endpoint

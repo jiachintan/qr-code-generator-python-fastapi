@@ -54,7 +54,7 @@ def create_qr(req: CreateRequest, db: Session = Depends(get_db)):
 def redirect(token: str, request: Request, db: Session = Depends(get_db)):
     """Redirect fallback flow: Cache -> DB -> 404/410 (from slides mermaid diagram)"""
     
-        # TODO: Implement this function
+    # Implement this function
     #
     # Design decision: the redirect path is the hottest path in the system, so
     # we use a cache-first strategy (Cache -> DB -> 404/410) to minimize DB load

@@ -29,7 +29,7 @@ def token_exists_in_db(db: Session, token: str) -> bool:
 
 def generate_token(url: str, db: Session) -> str:
     """SHA-256 + nonce + Base62 token generation with collision retry."""
-       # TODO: Implement this function
+    # Implement this function
     #
     # Design decision: hash-based tokens give us short, deterministic-ish IDs,
     # but we must handle collisions as the table grows.
