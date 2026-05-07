@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+.venv/
+venv/
+env/
+*.sqlite3
+*.sqlite
+*.db
+# IDEs
+.vscode/
+.idea/
+# macOS
+.DS_Store
+# Logs
+*.log
